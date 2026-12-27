@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Secret — Flower Is Blooming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SCREEN 1: LOADING -->
+  <div id="loading-screen" class="screen">
+    <div class="loading-wreath-wrap">
+      <img class="loading-wreath" src="assets/images/wreath.jpg" alt="Floral Wreath" />
+    </div>
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  <!-- SCREEN 3: FLORAL BURST TRANSITION -->
+  <div id="floral-transition">
+    <div class="floral-burst-layer"></div>
+  </div>
+
+  <div class="app-shell">
+    <div class="stage-container">
+
+      <!-- SCREEN 2: HEART PADLOCK -->
+      <section id="lock-screen">
+        <div class="lock-card-inner">
+          <div id="padlock-img" class="padlock-stage">
+            <img class="padlock-img" src="assets/images/padlock.jpg" alt="Golden Heart Padlock" />
+            <div id="padlock-face-wrap" class="padlock-face-wrap">
+              <svg class="padlock-face-svg" viewBox="0 0 100 92" aria-label="Ảnh người thương trên ổ khóa">
+                <defs>
+                  <clipPath id="heart-face-clip">
+                    <path d="M50 86 C46 82, 8 56, 8 28 C8 12, 20 3, 33 3 C41 3, 47 7, 50 13 C53 7, 59 3, 67 3 C80 3, 92 12, 92 28 C92 56, 54 82, 50 86 Z" />
+                  </clipPath>
+                </defs>
+                <image id="padlock-face-img" href="" x="0" y="0" width="100" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#heart-face-clip)" />
+                <path d="M50 86 C46 82, 8 56, 8 28 C8 12, 20 3, 33 3 C41 3, 47 7, 50 13 C53 7, 59 3, 67 3 C80 3, 92 12, 92 28 C92 56, 54 82, 50 86 Z" fill="none" stroke="#c89634" stroke-width="3.2" />
+              </svg>
+            </div>
+            <label class="padlock-upload-btn" title="Chọn ảnh người thương gắn lên mặt ổ khóa">
+              📷
+              <input id="quick-padlock-input" type="file" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+          <div class="lock-names">
+            <div id="lock-from">Từ: Em</div>
+            <div id="lock-to">Gửi: Anh</div>
+          </div>
+          <p id="lock-subtitle" class="lock-subtitle">một bí mật nhỏ...</p>
+
+          <div id="passcode-dots" class="passcode-dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+
+          <div class="keypad">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn empty" aria-hidden="true"></button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn" data-key="back" aria-label="Xóa">⌫</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2.5: CHANCE QUESTION -->
+      <section id="question-screen">
+        <div class="question-card">
+          <div class="question-icon" aria-hidden="true">🌷</div>
+          <h2 class="question-title">Bạn cho tớ cơ hội được không?</h2>
+          <p id="question-sub" class="question-sub">Trả lời thật lòng nhé...</p>
+          <div class="question-actions">
+            <button type="button" class="btn-choice btn-yes" id="btn-yes">Có</button>
+            <button type="button" class="btn-choice btn-no" id="btn-no">Hông</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: DIGITAL SCRAPBOOK -->
+      <main id="scrapbook-screen">
+        <div class="floating-toolbar">
+          <button type="button" class="pill-tool" id="btn-relock" title="Khóa lại & xem hiệu ứng hoa">🔒 Xem lại</button>
+          <button type="button" class="pill-tool" id="btn-customize" title="Tùy chỉnh tên, thư & ảnh">✎ Tùy chỉnh</button>
+        </div>
+
+        <section class="scrapbook-hero">
+          <span class="star-deco" style="top:18px; left:18px; font-size:28px;">★</span>
+          <span class="star-deco" style="top:10px; right:130px; font-size:20px; animation-delay:0.8s;">✦</span>
+          <span class="star-deco" style="top:190px; left:138px; font-size:22px; animation-delay:1.5s;">★</span>
+          <span class="star-deco" style="top:290px; right:18px; font-size:26px; animation-delay:0.4s;">✦</span>
+
+          <div class="quote-badge-top">Being alive is the special occasion!</div>
+
+          <img class="bouquet-img" src="assets/images/bouquet.jpg" alt="Pink Rose Bouquet" />
+
+          <!-- Mini Music Player Pill -->
+          <div class="mini-player" id="mini-player">
+            <div class="mini-player-art">🌼</div>
+            <div class="mini-player-info">
+              <div class="mini-player-title" id="player-title">Golden Hour Melody</div>
+              <div class="mini-player-artist" id="player-artist">Music Box Edition</div>
+              <div class="mini-player-progress">
+                <div class="mini-player-bar" id="player-bar"></div>
+              </div>
+            </div>
+            <button type="button" class="mini-play-btn" id="mini-play-btn" aria-label="Phát hoặc tạm dừng">▶</button>
+          </div>
+
+          <!-- Song Picker Card -->
+          <div class="song-picker-card" id="song-picker-card">
+            <p class="song-picker-title">Em hãy chọn bài hát em thích ♪</p>
+            <div class="song-choice-list">
+              <button type="button" class="song-choice-btn active" data-song-idx="0" id="song-btn-0">
+                <span class="song-choice-icon">🌼</span>
+                <span class="song-choice-name" id="song-label-0">Golden Hour Melody</span>
+              </button>
+              <button type="button" class="song-choice-btn" data-song-idx="1" id="song-btn-1">
+                <span class="song-choice-icon">🌙</span>
+                <span class="song-choice-name" id="song-label-1">Sweet Moonlight Waltz</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Vinyl + Torn Quote -->
+          <div class="vinyl-quote-row">
+            <div class="vinyl-disc" id="vinyl-disc" title="Bấm để xoay đĩa & phát nhạc hộp">
+              <div class="vinyl-label">
+                <div class="vinyl-hole"></div>
+                <div class="vinyl-artist" id="vinyl-artist">OUR SONG</div>
+                <div class="vinyl-title" id="vinyl-title">Golden Hour</div>
+              </div>
+            </div>
+            <div class="torn-quote">
+              <p id="torn-quote-text">Bạn vẫn còn rất nhiều thời gian để trở thành phiên bản bạn mong muốn.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scratch Polaroid Gallery -->
+        <section class="polaroids-section">
+          <p class="section-whisper">✨ Dùng tay hoặc chuột cào lớp bạc để mở ảnh nhé ✨</p>
+          <div class="polaroid-grid" id="polaroid-grid"></div>
+        </section>
+
+        <!-- Cupid Pulling 5 Photos -->
+        <section class="cupid-section" id="cupid-section">
+          <p class="cupid-header">🏹 Thần tình yêu kéo theo 5 kỷ niệm bay qua nè</p>
+          <div class="cupid-viewport">
+            <div class="cupid-train" id="cupid-train">
+              <img class="cupid-sprite" src="assets/images/cupid.jpg" alt="Thần tình yêu" />
+              <span class="cupid-rope" aria-hidden="true"></span>
+              <div class="cupid-banner-photos" id="cupid-banner-photos"></div>
+            </div>
+          </div>
+          <div class="cupid-controls">
+            <button type="button" class="pill-tool" id="btn-toggle-cupid">⏸ Tạm dừng</button>
+          </div>
+        </section>
+
+        <!-- Video Album -->
+        <section class="video-album-section" id="video-album-section">
+          <div class="video-album-header">
+            <h3 class="video-album-title">🎬 Album Video của tụi mình</h3>
+            <label class="video-upload-btn" title="Thêm video từ máy tính hoặc điện thoại">
+              ➕ Thêm video
+              <input id="inp-add-video" type="file" accept="video/*" style="display:none;" />
+            </label>
+          </div>
+          <div class="video-album-grid" id="video-album-grid"></div>
+        </section>
+
+        <!-- Stamp & Love Letter -->
+        <section class="letter-section">
+          <div class="stamp-wrap">
+            <img class="stamp-img" src="assets/images/stamp.jpg" alt="Sunflower Stamp" />
+            <span class="stamp-price">50¢</span>
+          </div>
+          <button type="button" class="envelope-card" id="envelope-card" aria-label="Bấm để mở bức thư">
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="wax-seal" aria-hidden="true">❤</span>
+            <div class="envelope-names">
+              <div id="env-from">Từ: Em</div>
+              <div id="env-to">Gửi: Anh</div>
+            </div>
+            <div class="envelope-cta">Bấm để mở thư nhé ✿</div>
+          </button>
+        </section>
+
+        <!-- Footer Painted Lily -->
+        <footer class="footer-lily-wrap">
+          <p class="footer-phrase">give yourself the time...</p>
+          <img class="footer-lily-img" src="assets/images/lily.jpg" alt="Watercolor Lily" />
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX / VIDEO MODAL -->
+  <div id="lightbox-modal" class="modal-backdrop">
+    <div class="lightbox-polaroid" id="lightbox-content">
+      <img id="lightbox-img" src="" alt="Kỷ niệm" />
+      <p id="lightbox-caption"></p>
+      <button type="button" class="primary-btn" id="close-lightbox" style="margin-top:14px;">Đóng</button>
+    </div>
+  </div>
+
+  <!-- LETTER FLORAL BURST OVERLAY -->
+  <div id="letter-flower-burst" class="letter-flower-burst">
+    <div class="floral-burst-layer"></div>
+  </div>
+
+  <!-- OPENED LETTER MODAL -->
+  <div id="letter-modal" class="modal-backdrop">
+    <div class="letter-modal-sheet">
+      <div class="letter-header">
+        <div id="letter-from">Từ: Em</div>
+        <div id="letter-to">Gửi: Anh</div>
+      </div>
+      <p class="letter-body" id="letter-body"></p>
+      <button type="button" class="primary-btn" id="close-letter" style="margin-top:18px;">Gấp thư lại 💌</button>
+    </div>
+  </div>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div id="video-modal" class="modal-backdrop">
+    <div class="modal-sheet" style="text-align:center;">
+      <div class="modal-title-row">
+        <h3 id="video-modal-title">Video kỷ niệm</h3>
+        <button type="button" class="close-btn" id="close-video-modal">✕</button>
+      </div>
+      <div id="video-modal-stage"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
